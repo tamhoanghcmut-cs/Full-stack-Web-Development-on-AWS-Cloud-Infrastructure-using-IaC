@@ -1,2 +1,22 @@
-// TODO(API-01, owner=Nhật): Migration chạy trên DB sạch, khóa ngoại hợp lệ và giá snapshot dạng số nguyên. Nghiệm thu: Chạy `npx prisma validate`, `npx prisma generate` và migrate trên DB dev.
-export {};
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "../generated/prisma/client";
+
+const globalForPrisma = globalThis as unknown as {
+  prisma?: PrismaClient;
+};
+
+function createPrismaClient(): PrismaClient {
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) {
+    throw new Error("Missing DATABASE_URL environment variable");
+  }
+
+  const adapter = new PrismaPg({ connectionString });
+  return new PrismaClient({ adapter });
+}
+
+export const db = globalForPrisma.prisma ?? createPrismaClient();
+
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = db;
+}
