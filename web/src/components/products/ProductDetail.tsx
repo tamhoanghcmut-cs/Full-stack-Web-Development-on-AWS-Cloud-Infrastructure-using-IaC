@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { Product } from "../../lib/catalog/product";
+import { formatPriceVnd } from "../../lib/format/price";
+import { AddToCartButton } from "./AddToCartButton";
 import styles from "./products.module.css";
-
-// Chưa có hàm định dạng giá dùng chung (ProductCard giữ bản riêng, không export), nên khai báo cùng cấu hình ở đây.
-const formatPrice = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" });
 
 export function ProductDetail({ product }: { product: Product }) {
   const soldOut = product.stockQuantity <= 0;
@@ -23,14 +22,18 @@ export function ProductDetail({ product }: { product: Product }) {
         </div>
         <div className={styles.info}>
           <h1 id="product-title" className={styles.name}>{product.name}</h1>
-          <p className={styles.price}>{formatPrice.format(product.priceVnd)}</p>
+          <p className={styles.price}>{formatPriceVnd(product.priceVnd)}</p>
           <p className={soldOut ? `${styles.stock} ${styles.soldOut}` : styles.stock}>{soldOut ? "Hết hàng" : "Còn hàng"}</p>
           <p className={styles.description}>{product.description}</p>
-          {/* TODO(WEB-04A, owner=Phát): Nút thêm vào giỏ. Nghiệm thu: thêm sản phẩm vào giỏ lưu trên trình duyệt (xem WEB-03). Hiện chỉ là nút vô hiệu hóa, chưa có logic giỏ hàng. */}
-          <div className={styles.actions}>
-            <button type="button" className={styles.addToCart} disabled aria-describedby="add-to-cart-note">Thêm vào giỏ</button>
-            <p id="add-to-cart-note" className={styles.note}>Sắp có</p>
-          </div>
+          <AddToCartButton
+            product={{
+              id: product.id,
+              name: product.name,
+              priceVnd: product.priceVnd,
+              imageUrl: product.imageUrl,
+              stockQuantity: product.stockQuantity,
+            }}
+          />
         </div>
       </div>
     </article>

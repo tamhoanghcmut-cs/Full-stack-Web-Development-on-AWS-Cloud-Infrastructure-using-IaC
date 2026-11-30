@@ -1,12 +1,15 @@
-import Link from "next/link";
+import { CartView } from "../../components/cart/CartView";
+import styles from "../../components/home/home.module.css";
 
-// TODO(WEB-03, owner=Phát): Tải lại giữ giỏ, người dùng sửa được số lượng và thấy trạng thái rỗng. Nghiệm thu: Thêm hai mặt hàng, tải lại, sửa và xóa.
+// Server Component: chỉ dựng khung trang. Phần đọc localStorage nằm trong CartView (Client Component).
 export default function Page() {
   return (
-    <>
-      <h1>Giỏ hàng</h1>
-      <p>Tính năng đang được phát triển.</p>
-      <Link href="/checkout">Đặt hàng COD</Link>
-    </>
+    <div className={styles.home}>
+      <div className={styles.container}>
+        <div className={styles.section}>
+          <CartView />
+        </div>
+      </div>
+    </div>
   );
 }
