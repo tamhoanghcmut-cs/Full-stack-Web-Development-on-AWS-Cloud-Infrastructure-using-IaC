@@ -87,15 +87,15 @@
   width: 100%;
   margin-top: 1rem;
   padding: .72rem 1.1rem;
-  border: 1px solid var(--line);
   border-radius: .55rem;
-  background: #fff;
-  color: var(--muted);
-  font: inherit;
+  background: var(--accent);
+  color: #fff;
   font-weight: 750;
-  cursor: not-allowed;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
 }
-.cart .note { margin-top: .5rem; color: var(--muted); font-size: .92rem; }
+.cart .checkout:hover { filter: brightness(.9); }
 
 @media (max-width: 37rem) {
   .cart .line {
