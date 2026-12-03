@@ -16,4 +16,10 @@ export const demoProducts = [
   { id: "demo-005", name: "Webcam Full HD", description: "Webcam 1080p cho học và họp trực tuyến.", priceVnd: 720000, stockQuantity: 0, imageUrl: placeholderImage("f5d6ff") },
   // Không có ảnh: hiển thị "Chưa có ảnh".
   { id: "demo-006", name: "Giá đỡ laptop nhôm", description: "Giá đỡ nâng màn hình laptop lên tầm mắt.", priceVnd: 280000, stockQuantity: 15, imageUrl: null },
+  { id: "demo-007", name: "Tai nghe chống ồn Pro", description: "Tai nghe chụp tai chống ồn chủ động cho học tập và làm việc.", priceVnd: 1290000, stockQuantity: 5, imageUrl: placeholderImage("ffd6e0") },
+  // Không có ảnh (sản phẩm thứ hai): hiển thị "Chưa có ảnh".
+  { id: "demo-008", name: "Bàn phím không dây slim", description: "Bàn phím mỏng, kết nối không dây gọn cho bàn làm việc.", priceVnd: 490000, stockQuantity: 30, imageUrl: null },
+  // Tên dài và chỉ còn 1 sản phẩm: để thử "chạm trần" tồn kho trong giỏ hàng.
+  { id: "demo-009", name: "Chuột gaming RGB 6 phím có thể lập trình", description: "Chuột chơi game có đèn RGB, 6 phím gán được chức năng riêng.", priceVnd: 420000, stockQuantity: 1, imageUrl: placeholderImage("d6ffe8") },
+  { id: "demo-010", name: "Sạc nhanh GaN 65W", description: "Củ sạc nhanh 65W cho laptop, điện thoại và máy tính bảng.", priceVnd: 380000, stockQuantity: 18, imageUrl: placeholderImage("fff3c4") },
 ] as const satisfies readonly Product[];

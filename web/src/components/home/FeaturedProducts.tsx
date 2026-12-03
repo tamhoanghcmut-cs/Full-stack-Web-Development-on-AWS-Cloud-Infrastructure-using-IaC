@@ -15,9 +15,9 @@ export async function FeaturedProducts() {
         {source === "fixture" && (
           <p className={styles.sectionNote}>Sản phẩm và giá minh họa dành cho môi trường phát triển.</p>
         )}
-        <ul className={styles.productGrid}>
+        <ul className={`${styles.productGrid} ${styles.clickableCards}`}>
           {products.map((product) => (
-            <li key={product.id}><ProductCard product={product} preview={source === "fixture"} /></li>
+            <li key={product.id}><ProductCard product={product} /></li>
           ))}
         </ul>
       </>
