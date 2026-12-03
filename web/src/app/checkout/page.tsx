@@ -1,9 +1,15 @@
-// TODO(WEB-04, owner=Phát): Giỏ chỉ được xóa khi nhận 201, lỗi 409 giữ giỏ. Nghiệm thu: Thử giỏ hợp lệ, thiếu trường và hết hàng.
+import { CheckoutForm } from "../../components/checkout/CheckoutForm";
+import styles from "../../components/home/home.module.css";
+
+// Server Component: chỉ dựng khung trang. Phần đọc giỏ (localStorage) và gửi đơn nằm trong CheckoutForm (Client Component).
 export default function Page() {
   return (
-    <>
-      <h1>Đặt hàng COD</h1>
-      <p>Tính năng đang được phát triển.</p>
-    </>
+    <div className={styles.home}>
+      <div className={styles.container}>
+        <div className={styles.section}>
+          <CheckoutForm />
+        </div>
+      </div>
+    </div>
   );
 }
