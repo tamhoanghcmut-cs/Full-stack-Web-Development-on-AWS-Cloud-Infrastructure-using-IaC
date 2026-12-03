@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
-import { db } from "../../../lib/db";
+import { listProducts } from "../../../lib/services/products";
+
 export async function GET() {
   try {
-    const products = await db.product.findMany({
-      orderBy: { createdAt: "desc" },
-    });
+    const products = await listProducts();
 
     return NextResponse.json({ products }, { status: 200 });
   } catch (error) {

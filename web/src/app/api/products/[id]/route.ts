@@ -1,30 +1,14 @@
-import { NextRequest, NextResponse } from "next/server";
-import { db } from "../../../../lib/db";
+import { NextResponse } from "next/server";
+import { getProductById } from "../../../../lib/services/products";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
 };
 
-export async function GET(_request: NextRequest, context: RouteContext) {
+export async function GET(_request: Request, context: RouteContext) {
   try {
     const { id } = await context.params;
-    const productId = id.trim();
-
-    if (!productId) {
-      return NextResponse.json(
-        {
-          error: {
-            code: "INVALID_PRODUCT_ID",
-            message: "Mã sản phẩm không hợp lệ",
-          },
-        },
-        { status: 400 }
-      );
-    }
-
-    const product = await db.product.findUnique({
-      where: { id: productId },
-    });
+    const product = await getProductById(id);
 
     if (!product) {
       return NextResponse.json(
