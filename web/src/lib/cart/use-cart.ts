@@ -9,6 +9,7 @@ import {
   type CartProductSnapshot,
 } from "./cart";
 import {
+  EMPTY_CART,
   getPersistFailedSnapshot,
   getServerPersistFailedSnapshot,
   getServerSnapshot,
@@ -46,5 +47,10 @@ export function useCart() {
     replaceLines(removeLine(getSnapshot(), productId));
   }, []);
 
-  return { lines, hydrated, persistFailed, add, setQuantity, remove };
+  // Xóa toàn bộ giỏ. Chỉ gọi sau khi đặt hàng thành công (server trả 201), không gọi khi lỗi.
+  const clear = useCallback(() => {
+    replaceLines(EMPTY_CART);
+  }, []);
+
+  return { lines, hydrated, persistFailed, add, setQuantity, remove, clear };
 }

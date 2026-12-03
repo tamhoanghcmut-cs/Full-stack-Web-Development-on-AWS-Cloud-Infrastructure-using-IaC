@@ -1,0 +1,103 @@
+/* CSS trang checkout COD. Trang được bọc trong .home (home.module.css) nên có sẵn biến --surface và reset margin.
+   Rule reset `.home :is(h1, h2, h3, p, dl, dd, ul, ...) { margin: 0 }` có độ ưu tiên (0,1,1) cao hơn selector một class,
+   vì vậy mọi rule dưới đây dùng hai class (.checkout .x). Bố cục một cột, rộng tối đa 40rem. */
+
+.checkout .title { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.15; letter-spacing: -.03em; }
+.checkout .title:focus-visible { outline: 3px solid #6857ff; outline-offset: 4px; }
+
+.checkout .loading { margin-top: 1rem; color: var(--muted); }
+.checkout .statusRegion { max-width: 40rem; }
+.checkout .message { margin-top: .75rem; font-size: .95rem; font-weight: 650; }
+
+/* ---- Liên kết dùng chung ---- */
+.checkout .textLink { color: var(--accent); font-weight: 700; text-underline-offset: .25em; }
+.checkout .primaryLink { display: inline-block; padding: .72rem 1.1rem; border-radius: .55rem; background: var(--accent); color: #fff; font-weight: 750; text-decoration: none; }
+.checkout .primaryLink:hover { filter: brightness(.9); }
+
+/* ---- Giỏ trống ---- */
+.checkout .empty { max-width: 40rem; margin-top: 1.25rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--surface); }
+.checkout .emptyTitle { margin-bottom: 1rem; font-size: 1.1rem; font-weight: 750; }
+
+/* ---- Tóm tắt giỏ hàng ---- */
+.checkout .summary { max-width: 40rem; margin-top: 1.25rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--surface); }
+.checkout .summaryHeader { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; }
+.checkout .summaryTitle { font-size: 1.1rem; font-weight: 750; }
+.checkout .summaryList { display: grid; gap: .6rem; margin-top: .75rem; padding: 0; list-style: none; }
+.checkout .summaryItem { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.checkout .itemName { min-width: 0; overflow-wrap: anywhere; }
+.checkout .itemQuantity { color: var(--muted); white-space: nowrap; }
+.checkout .itemTotal { font-weight: 750; white-space: nowrap; }
+.checkout .subtotal { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: .9rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.checkout .subtotalLabel { font-weight: 650; }
+.checkout .subtotalValue { font-size: 1.25rem; font-weight: 800; color: var(--ink); }
+.checkout .note { margin-top: .4rem; color: var(--muted); font-size: .9rem; }
+
+/* ---- Hộp lỗi / cảnh báo (role="alert") ---- */
+.checkout .errorBox { max-width: 40rem; margin-top: 1rem; padding: .8rem 1rem; border: 2px solid #b42318; border-radius: .6rem; background: #fff5f4; color: #b42318; font-size: .95rem; }
+.checkout .errorTitle { font-weight: 800; }
+.checkout .errorList { margin-top: .35rem; padding-left: 1.2rem; }
+.checkout .errorText { margin-top: .35rem; }
+.checkout .errorActions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: .75rem; }
+.checkout .errorBox .textLink { color: #b42318; }
+.checkout .warning { max-width: 40rem; margin-top: .75rem; padding: .6rem .8rem; border: 1px solid #b42318; border-radius: .55rem; background: #fff5f4; color: #b42318; font-size: .92rem; }
+
+/* ---- Nút phụ (ví dụ "Gỡ khỏi giỏ") ---- */
+.checkout .secondaryButton { min-height: 2.75rem; padding: .5rem .85rem; border: 1px solid #b42318; border-radius: .55rem; background: #fff; color: #b42318; font: inherit; font-weight: 700; cursor: pointer; }
+.checkout .secondaryButton:hover { background: #fff5f4; }
+
+/* ---- Form ---- */
+.checkout .form { max-width: 40rem; margin-top: 1.5rem; }
+.checkout .field + .field { margin-top: 1.1rem; }
+.checkout .label { display: block; margin-bottom: .35rem; font-weight: 700; }
+.checkout .input {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--muted);
+  border-radius: .55rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.checkout textarea.input { min-height: 6.5rem; resize: vertical; }
+.checkout .input:focus-visible { outline: 3px solid #6857ff; outline-offset: 2px; }
+/* Trường lỗi: viền đỏ dày và nền nhạt, đi kèm thông báo chữ ngay bên dưới (không chỉ dựa vào màu). */
+.checkout .input[aria-invalid="true"] { border-color: #b42318; background: #fff5f4; box-shadow: inset 0 0 0 1px #b42318; }
+.checkout .hint { margin-top: .3rem; color: var(--muted); font-size: .9rem; }
+.checkout .fieldError { margin-top: .35rem; color: #b42318; font-size: .92rem; font-weight: 650; }
+
+/* ---- Nút gửi đơn ---- */
+.checkout .submit {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: .8rem 1.4rem;
+  border: 1px solid var(--accent);
+  border-radius: .55rem;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.checkout .submit:hover { filter: brightness(.9); }
+.checkout .submit:focus-visible { outline: 3px solid #6857ff; outline-offset: 4px; }
+/* Đang gửi: dùng aria-disabled (không dùng disabled) để nút không mất focus; nhìn như bị tắt. */
+.checkout .submit[aria-disabled="true"] { border-color: var(--muted); background: var(--muted); cursor: progress; }
+.checkout .submit[aria-disabled="true"]:hover { filter: none; }
+
+/* ---- Xác nhận đặt hàng thành công ---- */
+.checkout .confirmation { max-width: 40rem; padding: 1.25rem; border: 2px solid var(--accent); border-radius: .85rem; background: var(--surface); }
+.checkout .confirmation .title { margin-bottom: 1rem; }
+.checkout .orderInfo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 1rem; }
+.checkout .orderInfo dt { color: var(--muted); font-weight: 650; }
+.checkout .orderInfo dd { font-weight: 800; overflow-wrap: anywhere; }
+.checkout .confirmNote { margin-top: 1rem; }
+.checkout .confirmActions { margin-top: 1.25rem; }
+
+@media (max-width: 37rem) {
+  .checkout .summary, .checkout .empty, .checkout .confirmation { padding: .9rem; }
+  .checkout .submit { display: block; width: 100%; }
+  .checkout .errorActions { align-items: stretch; flex-direction: column; }
+  .checkout .secondaryButton { width: 100%; }
+}
