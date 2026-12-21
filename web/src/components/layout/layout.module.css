@@ -29,6 +29,42 @@
 :is(.nav, .desktopNav, .mobileNav) a { padding: .5rem .2rem; text-decoration: none; font-size: .94rem; font-weight: 650; }
 :is(.nav, .desktopNav, .mobileNav) a:is(:hover, [aria-current]) { color: var(--accent); text-decoration: underline; text-underline-offset: .33em; }
 
+/* Chữ chỉ dành cho trình đọc màn hình (mẫu "visually hidden"): nằm ngoài luồng nên không chiếm chỗ và không bị gạch chân. */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Số lượng giỏ hàng trên Header: chấm số kiểu chỉ số trên, định vị tuyệt đối nên KHÔNG chiếm chỗ trong luồng (không làm
+   đổi chiều rộng link, không gây nhảy bố cục) và là phần tử absolute nên không bị gạch chân của link đang active/hover.
+   .cartLink chỉ thêm position: relative để làm mốc định vị. Thông tin không chỉ truyền bằng màu: có chữ số và chữ ẩn. */
+.cartLink { position: relative; }
+:is(.cartLink, .mobileMenu summary) .cartBadge {
+  position: absolute;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 .25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff; /* trắng trên --accent: tương phản 7,90:1 */
+  font-size: .7rem;
+  font-weight: 800;
+  line-height: 1.25rem;
+  text-align: center;
+  text-decoration: none;
+  pointer-events: none;
+}
+/* Nav desktop: góc trên bên phải của link, chồng nhẹ lên phần đệm bên phải (không che chữ "Giỏ hàng"). */
+.cartLink .cartBadge { top: -.3rem; inset-inline-start: calc(100% - .35rem); }
+
 .footer { border-top: 1px solid var(--line); padding-block: 1.4rem; }
 .footer p { margin: 0; color: var(--muted); }
 
@@ -41,6 +77,7 @@
   .headerRow { position: relative; min-height: 4rem; }
   .mobileMenu { display: block; }
   .mobileMenu summary {
+    position: relative; /* mốc định vị cho chấm số trên nút Menu */
     padding: .5rem .75rem;
     border: 1px solid var(--line);
     border-radius: .55rem;
@@ -60,4 +97,8 @@
     padding: .4rem;
   }
   .mobileNav a { display: block; padding: .6rem .75rem; border-radius: .4rem; }
+  /* Menu thả xuống: chấm số nằm ở mép phải của dòng, căn giữa theo chiều dọc (không che chữ). */
+  .mobileNav .cartLink .cartBadge { top: 50%; inset-inline-start: auto; inset-inline-end: .75rem; transform: translateY(-50%); }
+  /* Nút Menu: chấm số ở góc trên bên phải nút (kiểu thông báo), nhô ra ngoài viền, không đè lên chữ "Menu". */
+  .mobileMenu summary .cartBadge { top: -.6rem; inset-inline-end: -.5rem; }
 }
