@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { cartTotal, lineTotal, type CartLine } from "../../lib/cart/cart";
 import { useCart } from "../../lib/cart/use-cart";
 import { formatPriceVnd } from "../../lib/format/price";
@@ -10,7 +10,6 @@ import styles from "./cart.module.css";
 export function CartView() {
   const { lines, hydrated, persistFailed, setQuantity, remove } = useCart();
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const checkoutNoteId = useId();
   // `n` đổi sau mỗi thông báo để thông báo giống hệt lần trước vẫn được trình đọc màn hình đọc lại.
   const [status, setStatus] = useState<{ text: string; n: number } | null>(null);
 
@@ -118,9 +117,7 @@ export function CartView() {
             <p className={styles.totalLabel}>Tạm tính</p>
             <p className={styles.total}>{formatPriceVnd(cartTotal(lines))}</p>
             <p className={styles.totalNote}>Giá cuối cùng do máy chủ tính khi đặt hàng.</p>
-            {/* TODO(WEB-04, owner=Phát): Nối nút "Đặt hàng" với checkout COD. Nghiệm thu: giỏ chỉ được xóa khi nhận 201, lỗi 409 giữ giỏ. */}
-            <button type="button" className={styles.checkout} disabled aria-describedby={checkoutNoteId}>Đặt hàng</button>
-            <p id={checkoutNoteId} className={styles.note}>Sắp có</p>
+            <Link href="/checkout" className={styles.checkout}>Đặt hàng</Link>
           </div>
         </>
       )}
