@@ -201,3 +201,9 @@ export function lineTotal(line: CartLine): number {
 export function cartTotal(lines: readonly CartLine[]): number {
   return lines.reduce((sum, line) => sum + lineTotal(line), 0);
 }
+
+// Tổng số lượng hàng trong giỏ (cộng quantity của mọi dòng), ví dụ để hiện số trên Header. Giỏ rỗng trả 0.
+// Đây là tổng số lượng, không phải số dòng khác nhau.
+export function cartItemCount(lines: readonly CartLine[]): number {
+  return lines.reduce((sum, line) => sum + line.quantity, 0);
+}
