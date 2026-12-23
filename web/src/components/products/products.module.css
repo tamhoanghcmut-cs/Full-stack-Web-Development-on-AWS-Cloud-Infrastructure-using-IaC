@@ -46,7 +46,16 @@
   font-weight: 750;
   cursor: not-allowed;
 }
+/* Nút đang bật (khi hết hàng nút bị disabled và giữ kiểu xám ở trên). */
+.detail .addToCart:enabled { border-color: var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.detail .addToCart:enabled:hover { filter: brightness(.9); }
+.detail .addToCart:focus-visible { outline: 3px solid #6857ff; outline-offset: 4px; }
 .detail .note { font-size: .92rem; color: var(--muted); }
+
+/* Thông báo sau khi bấm (role="status") và cảnh báo không lưu được giỏ (role="alert"). */
+.detail .message { margin-top: .75rem; font-size: .95rem; font-weight: 650; }
+.detail .cartLink { color: var(--accent); font-weight: 750; text-underline-offset: .25em; }
+.detail .warning { margin-top: .75rem; padding: .6rem .8rem; border: 1px solid #b42318; border-radius: .55rem; background: #fff5f4; color: #b42318; font-size: .92rem; }
 
 @media (min-width: 48rem) {
   .detail .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; align-items: start; }
