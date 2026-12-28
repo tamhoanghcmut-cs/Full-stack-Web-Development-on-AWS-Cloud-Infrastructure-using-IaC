@@ -23,7 +23,6 @@ export async function ProductList() {
               category: null,
               image: product.imageUrl ? { src: product.imageUrl, alt: product.name } : null,
             }}
-            preview={false}
             soldOut={product.stockQuantity <= 0}
           />
         </li>
