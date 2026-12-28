@@ -1,0 +1,111 @@
+/* CSS trang giỏ hàng. Trang được bọc trong .home (home.module.css) nên có sẵn biến --surface và reset margin.
+   Rule reset `.home :is(h1, h2, h3, p, ul, ...) { margin: 0 }` có độ ưu tiên (0,1,1) cao hơn selector một class,
+   vì vậy mọi rule dưới đây dùng hai class (.cart .x). */
+
+.cart .title { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.15; letter-spacing: -.03em; }
+.cart .title:focus-visible { outline: 3px solid #6857ff; outline-offset: 4px; }
+
+.cart .message { margin-top: .75rem; font-size: .95rem; font-weight: 650; }
+.cart .warning { margin-top: .75rem; padding: .6rem .8rem; border: 1px solid #b42318; border-radius: .55rem; background: #fff5f4; color: #b42318; font-size: .92rem; }
+.cart .loading { margin-top: 1rem; color: var(--muted); }
+
+.cart .empty { margin-top: 1.25rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--surface); }
+.cart .emptyTitle { margin-bottom: 1rem; font-size: 1.1rem; font-weight: 750; }
+.cart .primaryLink { display: inline-block; padding: .72rem 1.1rem; border-radius: .55rem; background: var(--accent); color: #fff; font-weight: 750; text-decoration: none; }
+.cart .primaryLink:hover { filter: brightness(.9); }
+
+.cart .lines { display: grid; gap: .9rem; margin-top: 1.25rem; padding: 0; list-style: none; }
+.cart .line {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  grid-template-areas: "art info controls";
+  align-items: center;
+  gap: 1rem;
+  padding: .9rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+}
+.cart .art {
+  grid-area: art;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: radial-gradient(circle, #fff 0, #e8e5ff 83%);
+}
+.cart .art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; padding: .35rem; }
+.cart .noImage { padding: .2rem; color: var(--muted); font-size: .7rem; text-align: center; }
+
+.cart .info { grid-area: info; min-width: 0; }
+.cart .name { display: inline-block; font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; text-decoration: none; }
+.cart .name:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.cart .unitPrice { margin-top: .25rem; color: var(--muted); font-size: .94rem; }
+
+.cart .controls { grid-area: controls; display: flex; align-items: center; gap: 1.25rem; }
+.cart .stepper { display: inline-flex; align-items: center; gap: .5rem; }
+.cart .stepButton {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.cart .stepButton:hover { border-color: var(--accent); }
+.cart .stepButton[aria-disabled="true"] { background: var(--surface); color: var(--muted); cursor: not-allowed; }
+.cart .stepButton[aria-disabled="true"]:hover { border-color: var(--line); }
+.cart .quantity { min-width: 2ch; text-align: center; font-weight: 750; }
+.cart .lineTotal { min-width: 7.5rem; text-align: right; font-weight: 800; color: var(--ink); }
+.cart .remove {
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #fff;
+  color: #b42318;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cart .remove:hover { border-color: #b42318; }
+.cart :is(.stepButton, .remove, .checkout):focus-visible { outline: 3px solid #6857ff; outline-offset: 4px; }
+
+.cart .summary { width: min(100%, 24rem); margin: 1.5rem 0 0 auto; padding: 1.1rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--surface); }
+.cart .totalLabel { color: var(--muted); font-size: .94rem; font-weight: 650; }
+.cart .total { margin-top: .15rem; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; color: var(--ink); }
+.cart .totalNote { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
+.cart .checkout {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: .72rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #fff;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 750;
+  cursor: not-allowed;
+}
+.cart .note { margin-top: .5rem; color: var(--muted); font-size: .92rem; }
+
+@media (max-width: 37rem) {
+  .cart .line {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-areas:
+      "art info"
+      "controls controls";
+    gap: .75rem 1rem;
+  }
+  .cart .controls { justify-content: space-between; flex-wrap: wrap; gap: .75rem 1rem; }
+  .cart .lineTotal { min-width: 0; }
+  .cart .summary { width: 100%; }
+}
